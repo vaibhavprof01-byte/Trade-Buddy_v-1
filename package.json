@@ -1,0 +1,15 @@
+{
+  "name": "trade-buddy",
+  "version": "8.1.0",
+  "private": true,
+  "description": "Trade Buddy student marketplace with React frontend, Node.js API and SQLite database",
+  "scripts": {
+    "start": "node server.js",
+    "admin:create": "node create_admin.js",
+    "react:check": "node --check react/react-app.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "reactRuntime": "React 16.0 UMD (vendored locally); ReactDOM 16.0 UMD"
+}

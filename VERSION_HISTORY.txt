@@ -1,0 +1,80 @@
+Trade Buddy v6.0.0 — React frontend conversion and stability pass
+- Converted the complete browser UI from the legacy page-by-page JavaScript flow to one React application with client-side routing.
+- All HTML entry points now mount the React app; direct `.html` links are mapped to the corresponding React route.
+- Restored stable v5 behaviors: guest browsing, seller deal management from Profile, Sold/Traded completion controls, transaction history, saved items and product-only rating eligibility.
+- Fixed the React listing image picker by connecting the hidden file input to its visible label; added client-side image size validation, resizing and preview.
+- Restored buyer/seller conversation access after reservation and the full seller deal controls.
+- Added React rendering for weekly/monthly/yearly spending analytics, recent transactions and spending breakdown.
+- Preserved the light/dark theme separation and responsive behavior.
+
+Trade Buddy v5
+- Fixed Create Listing runtime failure by restoring listing-form initialization.
+- Fixed product image picker/preview and automatic resizing flow.
+- Spending chart now moves left-to-right continuously.
+- Added restrained visual polish and responsive controls.
+
+Trade Buddy Version History
+
+v3.0.0 — Quantity, Discover, Analytics & Themes
+- Preserved the v2 project as Trade_Buddy_contact_reply_final_ROLLBACK.zip for rollback.
+- Removed ratings on users/sellers from the UI and data flow.
+- Product ratings only: a buyer may rate a completed product transaction when the listing quantity at creation is greater than 5.
+- Added multi-quantity listings with total quantity + available quantity.
+- Buyers can reserve a selected quantity; inventory is decremented atomically.
+- Multiple buyers may reserve different units when stock exists; no bidding occurs for the same remaining units.
+- Added reliable seller deal management after reservation: accept, reject, release, complete and reply.
+- Sellers can edit their listings even when units are reserved, as long as total quantity cannot be lowered below already-reserved units.
+- Sellers can remove their own active/reserved listings; active deals are cancelled and buyers notified.
+- Added automatic client-side product image resizing/compression and clearer object-fit display.
+- Added smooth light/dark theme switching with persistent preference.
+- Light palette: cream/forest green with limited cyan highlights.
+- Dark palette: jet black/soft white with limited flame-orange highlights.
+- Added Discover page with Trending and Recommended tabs.
+- Recommended feed uses completed purchase history and selects cheaper duplicates for recommendations.
+- Browse prioritizes the costlier duplicate listing so cheaper alternatives can appear in Recommended instead.
+- Added weekly/monthly/yearly spending analytics with item-level spending breakdown and bar chart.
+- Added seller revenue summary to spending analysis.
+- Trust points are intentionally excluded from the feature/UI changes.
+
+v2.0.0
+- Student registration/login/logout with persistent sessions.
+- SQLite database for users, listings, messages, notifications, favorites, deals and reports.
+- Contact seller + two-way conversations.
+- Single-product reservation to prevent bidding conflicts.
+- Edit/remove listings, saved items, notifications, transactions, reports and admin moderation.
+
+v7 (Patched):
+- Security: Strict static file allowlist (blocks server.js, create_admin.js, package.json, *.db*, hidden files); added auth rate limiting and X-Content-Type-Options: nosniff.
+- Runtime: Added friendly Node.js >= 22.5.0 check before requiring node:sqlite in server.js and create_admin.js.
+- Logic (Buyer/Seller): Browse dedup now keeps LOWEST price; numeric-only price filtering; last-unit buyer keeps Open Conversation button; atomic transaction on PATCH /api/listings/:id; unlocked product ratings for all completed deals; wired up trust_points (+10 seller / +5 buyer); added counterparty names to transactions; added Admin remove-listing moderation endpoint; added error/success messageType to Contact and Settings; keyed SPA route components to prevent stale state; added Remove Image button in Trade; added Open Conversations shortcut on seller's own Contact page; active-deal warning on listing removal; demo listing button state.
+- CSS & UX: Defined missing @keyframes flowForward, .loading-screen, .donut-row; aligned .auth-nav selector; added .skip-link and :focus-visible; fixed WCAG AA contrast ratios in light and dark themes (all checked pairs >= 5.67:1).
+- Accessibility: 19/19 htmlFor-linked labels, ARIA labels on icon buttons/links/search/forms, role/aria-live on Notice, aria-current="page" on active nav links, autoComplete on auth/settings inputs, dynamic document.title, scope="col" on Admin table headers.
+- Assets: Bumped cache-busting query string from ?v=7 to ?v=8 across all HTML entry points.
+
+v8 (Major Visual, Partial Completion, Rent & Admin Update):
+- Image sizing & framing: Fixed single-item grid stretching with repeat(auto-fill, minmax(250px, 290px)); changed .item-image, .listing-thumb, and .large-product-image to flex containers with fixed compact heights and strict max-width/max-height + object-fit:contain so uploaded photos are 100% visible and never cropped/zoomed across Browse, Favorites, Profile, Contact, and Discover.
+- Contact page image: Shrunk .large-product-image to compact 250px box beside message form.
+- Invisible conversation text fix: Fixed dark mode .message-bubble-mine (was white text on cream #f1efe7) to crisp white on burnt orange (#a9440a, 5.88:1 AA) and high-contrast received bubbles (15.70:1 AA).
+- Sticky bottom footer: Converted #root into a min-height:100vh flex column with flex:1 main and margin-top:auto footer so the footer stays pinned to the bottom on every page.
+- Browse search bar: Aligned Search button cleanly on the same row on desktop.
+- Partial Mark Sold / Traded / Rented: Added quantity picker on Profile listing cards and backend support in POST /api/listings/:id/complete so marking 2 out of 20 units leaves 18/20 available.
+- Rent option added: Added 'Rent' listing type with rental_period, refundable security_deposit, in-person handover safety notice, and 'Mark Rented' deal completion flow.
+- Trust Points removed: Removed trust_points from all API responses, calculations, and UI screens.
+- Upgraded Admin Control Center: Redesigned /admin with Overview KPIs, Reports, Users, Listings, and Activity Log tabs; added Warn, Suspend (with duration days), Ban, Restore, and Remove Listing actions backed by POST /api/admin/users/:id/moderate, GET /api/admin/listings, and GET /api/admin/audit; enforced suspension/ban on login and active sessions; added account warning banner on Profile.
+- Assets: Bumped package.json to 8.0.0 and cache-busting query strings to ?v=9.
+
+v8.0.1 (Hotfix):
+- Fixed Browse blank-screen ReferenceError (removed misplaced Profile warning banner from Browse.render and placed it in Profile.render).
+- Added Error Boundary (componentDidCatch) inside App so runtime errors show a friendly notice instead of a blank screen.
+- Smoke-tested all 39 route/role render combinations (13 routes x guest/student/admin) with 0 failures.
+- Bumped HTML cache-busting query strings to ?v=10.
+
+v9 (v8.1.0 — Conversations, Public Profiles, Admin Browse Moderation & Warning Popup):
+- Reopen conversations anytime: Added Messages link in the top Nav bar, added Recent Conversations section to Profile, and added Open Conversation buttons on every Recent Transaction and Transaction card.
+- Separate Admin from Students: Excluded admin accounts from GET /api/admin/users and the Total Students KPI; hid Create Listing from Admin Nav and blocked POST /api/listings for admins.
+- Admin moderation directly on Browse: Admins can now Remove Listing, Warn Seller, and Suspend Seller straight from Browse listing cards.
+- Public Student Profiles (/user?id=X & user.html): Added GET /api/users/:id exposing only public profile details and active listings (no private history, messages, or emails for non-admins); seller names are clickable across Browse, Contact, and Admin.
+- Login Warning Pop-up Modal: Replaced the subtle inline alert with a bold modal popup right after login for warned students (and upgraded the inline banner to strong amber/red styling).
+- Removed LIVE Spending Over Time chart from Profile while keeping spending summary & category donut chart.
+- Added item photo thumbnails (56x56 contain box) to Recent Transactions and Transaction cards.
+- Assets: Bumped cache-busting query strings to ?v=11 and package.json to 8.1.0.

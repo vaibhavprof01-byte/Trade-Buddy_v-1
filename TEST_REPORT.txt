@@ -1,0 +1,31 @@
+Trade Buddy React v6 — Test Report
+
+Automated coverage completed before packaging:
+- Guest routes and React HTML entry points
+- Registration/login/logout
+- Profile/settings/password flow
+- Listing create/edit/remove
+- Product image payload, resizing path and ₹ price formatting
+- Browse/search/filter
+- Favorites
+- Buyer contact + two-way seller conversation
+- Multi-quantity reservations
+- Concurrent last-unit reservation race (one success, one 409)
+- Seller accept/reject/release
+- Seller Sold and Traded completion
+- Buyer notifications after reject/release
+- Product-only rating eligibility (>5 listed quantity)
+- Rating rejection for listings with quantity <=5
+- Reports/admin moderation
+- Recommendations
+- Week/month/year analytics
+- Authorization checks
+
+Static validation:
+- Node syntax check: react/react-app.js
+- Node syntax check: server.js
+- package.json JSON validation
+- All HTML entry points contain the React mount/runtime
+
+Browser note:
+The execution environment blocks Chromium from loading localhost URLs, so a full click-driven GUI run could not be completed here. Source-level UI wiring, route shells, CSS, and backend/API behavior were checked; no claim of a GUI click test is made beyond that limitation.
